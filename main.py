@@ -31,6 +31,7 @@ def main() -> None:
     assert 1 <= len(text) <= 140, "entry must be 1-140 characters"
     assert text.strip(), "entry must not be whitespace-only"
     assert "\n" not in text, "entry must be a single line"
+    assert text == text.strip(), "entry must not have leading/trailing whitespace"
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="") as f:
         f.write(text)
